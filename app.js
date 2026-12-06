@@ -13,7 +13,7 @@
   const resultStatus = $("resultStatus");
   const toast = $("toast");
   const sets = {
-    classic: "@#S%?*+;:,.",
+    classic: "@#S%?*+;:,. ",
     dense: "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,^'. ",
     simple: "#@%+=-:. ",
     blocks: "█▓▒░ "
@@ -141,7 +141,7 @@
             luminance = ((luminance - 128) * settings.contrast) + 128;
             luminance = Math.max(0, Math.min(255, luminance * settings.brightness));
             if (settings.invert) luminance = 255 - luminance;
-            const charIndex = Math.round((1 - luminance / 255) * maxIndex);
+            const charIndex = Math.round((luminance / 255) * maxIndex);
             line += chars[charIndex];
           }
           lines.push(line);
