@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcfcfc">
+  <meta name="description" content="Turn your photos into detailed ASCII portraits in your browser. Private, fast, and free.">
+  <title>ASCII Portrait Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="ASCII Portrait Studio home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>ASCII Studio</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="privacy-label"><span class="privacy-dot"></span> Private by design</span>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">IMAGE TO TEXT ART</p>
+        <h1>Your photo,<br><span>reimagined in characters.</span></h1>
+        <p class="intro-copy">Create a detailed ASCII portrait from any image. Choose a photo, tune the look, and export your result.</p>
+      </section>
+
+      <section class="workspace" aria-label="ASCII portrait workspace">
+        <div class="control-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 / SOURCE IMAGE</p>
+              <h2>Choose a photo</h2>
+            </div>
+            <span class="step-number">01</span>
+          </div>
+
+          <input id="fileInput" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp">
+          <button id="uploadArea" class="upload-area" type="button" aria-label="Choose an image">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg>
+            </span>
+            <strong>Tap to upload or drop an image</strong>
+            <span>JPG, PNG or WEBP · Up to 15 MB</span>
+            <span class="upload-cta">Choose image</span>
+          </button>
+
+          <div id="sourcePreview" class="source-preview hidden">
+            <div class="preview-image-wrap"><img id="sourceImage" alt="Selected photo preview"></div>
+            <div class="source-meta">
+              <div><strong id="fileName">Selected image</strong><span id="fileDetails">Ready to convert</span></div>
+              <button id="changeImage" class="text-button" type="button">Change</button>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="section-heading compact">
+              <div><p class="eyebrow">02 / CUSTOMIZE</p><h2>Fine-tune your portrait</h2></div>
+            </div>
+            <label class="setting-row" for="widthRange">
+              <span><strong>Output width</strong><small>More columns create finer detail</small></span>
+              <span class="range-value" id="widthValue">100</span>
+            </label>
+            <input id="widthRange" class="range" type="range" min="40" max="180" value="100" step="5">
+
+            <label class="setting-row" for="contrastRange">
+              <span><strong>Contrast</strong><small>Define light and dark areas</small></span>
+              <span class="range-value" id="contrastValue">100%</span>
+            </label>
+            <input id="contrastRange" class="range" type="range" min="50" max="180" value="100" step="5">
+
+            <label class="setting-row" for="brightnessRange">
+              <span><strong>Brightness</strong><small>Adjust overall exposure</small></span>
+              <span class="range-value" id="brightnessValue">100%</span>
+            </label>
+            <input id="brightnessRange" class="range" type="range" min="50" max="160" value="100" step="5">
+
+            <label class="setting-row select-label" for="characterSet">
+              <span><strong>Character set</strong><small>Choose the texture of your art</small></span>
+            </label>
+            <select id="characterSet" class="select-control">
+              <option value="classic">Classic · @#S%?*+;:,. </option>
+              <option value="dense">Dense · $@B%8&amp;WM#*oahkbdpq</option>
+              <option value="simple">Minimal · #@%+=-:. </option>
+              <option value="blocks">Blocks · █▓▒░ </option>
+            </select>
+
+            <label class="toggle-row" for="invertToggle">
+              <span><strong>Invert tones</strong><small>Swap light and dark characters</small></span>
+              <input id="invertToggle" type="checkbox" class="switch">
+            </label>
+            <button id="convertButton" class="primary-button convert-button" type="button" disabled>
+              <span>Convert to ASCII</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+            <p class="privacy-note">Your image stays on this device. Conversion happens locally in your browser.</p>
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-heading">
+            <div>
+              <p class="eyebrow">03 / YOUR CREATION</p>
+              <h2>ASCII portrait</h2>
+            </div>
+            <span class="result-status" id="resultStatus">Waiting for image</span>
+          </div>
+          <div id="emptyState" class="empty-state">
+            <div class="empty-art" aria-hidden="true"><span>@</span><span>#</span><span>%</span><span>*</span><span>+</span><span>=</span><span>-</span><span>:</span><span>.</span></div>
+            <strong>Your portrait will appear here</strong>
+            <p>Upload a photo to get started. Your generated artwork will be displayed in this space.</p>
+          </div>
+          <div id="resultWrap" class="result-wrap hidden">
+            <div class="result-toolbar">
+              <span id="resultDimensions">100 columns</span>
+              <div class="result-actions">
+                <button id="copyButton" class="secondary-button small-button" type="button">Copy</button>
+                <button id="downloadTxt" class="secondary-button small-button" type="button">TXT</button>
+                <button id="downloadPng" class="secondary-button small-button" type="button">PNG</button>
+              </div>
+            </div>
+            <pre id="asciiOutput" class="ascii-output" aria-label="Generated ASCII portrait"></pre>
+          </div>
+          <div class="result-footer">
+            <span><span class="privacy-dot"></span> Processed locally</span>
+            <span id="characterCount">0 characters</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-it-works">
+        <p class="eyebrow">SIMPLE BY DESIGN</p>
+        <div class="how-grid">
+          <article><span>01</span><h3>Pick your image</h3><p>Choose a portrait from your gallery or device.</p></article>
+          <article><span>02</span><h3>Make it yours</h3><p>Adjust width, contrast, brightness and character style.</p></article>
+          <article><span>03</span><h3>Take it with you</h3><p>Copy your art or download it as a text or PNG file.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>ASCII Portrait Studio</span>
+      <span>Made for images. Built with characters.</span>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
