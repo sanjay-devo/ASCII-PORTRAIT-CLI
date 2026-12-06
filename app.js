@@ -231,9 +231,25 @@
     notify(filename + " downloaded.");
   }
 
-  $("themeToggle").addEventListener("click", () => {
-    const dark = document.body.classList.toggle("dark");
-    document.querySelector('meta[name="theme-color"]').content = dark ? "#000000" : "#fcfcfc";
-    $("themeToggle").setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  const themeButton = $("themeToggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(dark, persist) {
+    document.body.classList.toggle("dark", dark);
+    themeMeta.content = dark ? "#000000" : "#fcfcfc";
+    themeButton.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    themeButton.setAttribute("aria-pressed", String(dark));
+    if (persist) {
+      try { localStorage.setItem("ascii-studio-theme", dark ? "dark" : "light"); } catch { /* Storage may be unavailable. */ }
+    }
+  }
+
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("ascii-studio-theme"); } catch { /* Storage may be unavailable. */ }
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(savedTheme ? savedTheme === "dark" : prefersDark, false);
+
+  themeButton.addEventListener("click", () => {
+    applyTheme(!document.body.classList.contains("dark"), true);
   });
 })();
