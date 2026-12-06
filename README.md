@@ -16,7 +16,11 @@ A mobile-responsive, browser-based photo-to-ASCII converter. Choose a photo from
 - Copy the generated ASCII text.
 - Download the result as `.txt` or `.png`.
 - Light and dark themes.
-- Responsive layout for mobile, tablet, and desktop.
+- Adaptive layouts for narrow phones (320px+), standard and large phones, foldables, tablets, laptops, desktops, and wide monitors.
+- Touch-friendly controls with 44px minimum action targets.
+- Safe-area-aware spacing, landscape and split-screen handling, and reduced-motion support.
+- ASCII preview with independent horizontal/vertical scrolling on small screens.
+- Theme follows the device preference on first visit and remembers the user's manual light/dark choice.
 - Client-side processing: the selected image is not sent to a server.
 
 ## Run locally
@@ -64,6 +68,19 @@ ASCII-PORTRAIT-CLI/
 ├── app.js       # Image loading, ASCII conversion, and exports
 └── README.md    # Project documentation
 ```
+
+## Responsive behavior
+
+The interface uses fluid widths, CSS Grid, flexible control groups, and content-aware breakpoints rather than a fixed device canvas. On compact screens the controls and preview stack vertically; on wider screens they sit side by side. The ASCII output remains readable in a scrollable preview instead of forcing the whole page wider than the device.
+
+The layout includes dedicated behavior for:
+
+- 320–360px compact phones
+- 361–600px phones
+- 601–820px tablets and narrow windows
+- 821–1024px compact laptops and landscape tablets
+- 1025px+ desktop layouts, with additional wide-screen spacing
+- Short landscape viewports and device safe areas
 
 ## Technology
 
